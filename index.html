@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Learning Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader" class="loader hidden">
+  <div class="loader-inner">
+    <div class="loader-orb"></div>
+    <p class="loader-text">Generating your lesson...</p>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">🧠 LearnAI</div>
+  <nav>
+    <span id="langDisplay">🌐 English</span>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="heroSection">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="badge">✦ Powered by Groq LLM</div>
+    <h1>Learn Anything.<br/><span>Instantly.</span></h1>
+    <p>AI-powered lessons with slides, quizzes, voice input and doubt resolution — for everyone.</p>
+
+    <!-- FORM -->
+    <div class="form-card">
+      <div class="form-row">
+        <div class="form-group">
+          <label>👤 Who are you?</label>
+          <select id="audience">
+            <option>College Student</option>
+            <option>Working Professional</option>
+            <option>General Public</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>📚 Subject</label>
+          <select id="subject">
+            <option>Science</option>
+            <option>Mathematics</option>
+            <option>Technology</option>
+            <option>Business</option>
+            <option>History</option>
+            <option>Economics</option>
+            <option>Psychology</option>
+            <option>Medicine</option>
+            <option>Law</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>🎯 Depth</label>
+          <select id="depth">
+            <option>Basic Overview</option>
+            <option>Intermediate</option>
+            <option>Advanced / Expert</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>🌍 Language</label>
+          <select id="language" onchange="updateLang()">
+            <option>English</option>
+            <option>Hindi</option>
+            <option>Spanish</option>
+            <option>French</option>
+            <option>German</option>
+            <option>Arabic</option>
+            <option>Chinese</option>
+            <option>Japanese</option>
+            <option>Telugu</option>
+            <option>Tamil</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="topic-row">
+        <div class="topic-input-wrap">
+          <input type="text" id="topicInput" placeholder="Enter any topic — e.g. Quantum Computing, Black Holes, Machine Learning..." />
+          <button class="voice-btn" id="voiceBtn" onclick="startVoice()" title="Voice Input">🎤</button>
+        </div>
+        <button class="generate-btn" onclick="generateLesson()">✦ Generate Lesson</button>
+      </div>
+    </div>
+
+    <!-- SUGGESTIONS -->
+    <div class="chips">
+      <span onclick="setTopic('Neural Networks')">Neural Networks</span>
+      <span onclick="setTopic('Quantum Computing')">Quantum Computing</span>
+      <span onclick="setTopic('Black Holes')">Black Holes</span>
+      <span onclick="setTopic('Machine Learning')">Machine Learning</span>
+      <span onclick="setTopic('DNA & Genetics')">DNA & Genetics</span>
+      <span onclick="setTopic('Options Trading')">Options Trading</span>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON OUTPUT -->
+<section class="lesson-section hidden" id="lessonSection">
+  <div class="lesson-header">
+    <div>
+      <div class="lesson-label">YOUR LESSON</div>
+      <h2 id="lessonTitle">—</h2>
+      <div class="lesson-meta">
+        <span id="metaAudience">—</span>
+        <span id="metaDepth">—</span>
+        <span id="metaLang">—</span>
+      </div>
+    </div>
+    <button class="pdf-btn" onclick="downloadPDF()">📥 Download PDF</button>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('slides', this)">📊 Slides</button>
+    <button class="tab" onclick="switchTab('quiz', this)">🧩 Quiz</button>
+    <button class="tab" onclick="switchTab('doubts', this)">💬 Doubts</button>
+  </div>
+
+  <!-- SLIDES TAB -->
+  <div class="tab-content active" id="tab-slides">
+    <div class="slides-grid" id="slidesGrid"></div>
+  </div>
+
+  <!-- QUIZ TAB -->
+  <div class="tab-content" id="tab-quiz">
+    <div id="quizContainer"></div>
+    <button class="submit-btn" onclick="submitQuiz()">✅ Submit Quiz</button>
+    <div id="quizResult"></div>
+  </div>
+
+  <!-- DOUBTS TAB -->
+  <div class="tab-content" id="tab-doubts">
+    <div class="doubt-context">
+      <span>💡 I have full context of the lesson. Ask me anything!</span>
+    </div>
+    <div id="chatMessages"></div>
+    <div class="chat-input-row">
+      <input type="text" id="doubtInput" placeholder="Type your doubt..." onkeydown="if(event.key==='Enter') sendDoubt()" />
+      <button class="voice-btn" onclick="startVoiceDoubt()">🎤</button>
+      <button class="send-btn" onclick="sendDoubt()">↑</button>
+    </div>
+  </div>
+</section>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
